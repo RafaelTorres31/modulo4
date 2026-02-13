@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios | PixelArt Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: sans-serif; }
+        .card-plan { background: #1e1e1e; border: 1px solid #333; transition: 0.3s; color: #fff; }
+        .card-plan:hover { border-color: #00d2d3; transform: scale(1.02); }
+        .price { font-size: 2.5rem; color: #00d2d3; font-weight: bold; }
+        .feature-list li { margin-bottom: 10px; color: #ccc; }
+        .nav-link { color: #fff; }
+        .nav-link.active { color: #00d2d3 !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3 border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">🎨 PixelArt Studio</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Portafolio</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="{% url 'servicios' %}">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contacto' %}">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h1 class="text-center mb-5 text-white">Nuestros Planes de Diseño</h1>
+        <div class="row text-center">
+            <!-- Startup -->
+            <div class="col-md-4 mb-4">
+                <div class="card card-plan h-100 p-4">
+                    <h3 class="card-title">Startup</h3>
+                    <div class="price">$50</div>
+                    <p class="text-secondary">Ideal para emprendedores</p>
+                    <ul class="list-unstyled feature-list text-start mt-4">
+                        <li><i class="bi bi-check-circle-fill text-info"></i> 1 Propuesta de Logo</li>
+                        <li><i class="bi bi-check-circle-fill text-info"></i> Archivos JPG y PNG</li>
+                    </ul>
+                    <a href="{% url 'contacto' %}" class="btn btn-outline-light mt-auto">Elegir Plan</a>
+                </div>
+            </div>
+            <!-- Pro -->
+            <div class="col-md-4 mb-4">
+                <div class="card card-plan h-100 p-4 border-info">
+                    <div class="badge bg-info text-dark mb-2">Más Vendido</div>
+                    <h3 class="card-title">Identidad Pro</h3>
+                    <div class="price">$150</div>
+                    <p class="text-secondary">Para negocios serios</p>
+                    <ul class="list-unstyled feature-list text-start mt-4">
+                        <li><i class="bi bi-check-circle-fill text-info"></i> 3 Propuestas de Logo</li>
+                        <li><i class="bi bi-check-circle-fill text-info"></i> Archivos Editables</li>
+                    </ul>
+                    <a href="{% url 'contacto' %}" class="btn btn-info mt-auto fw-bold">Elegir Plan</a>
+                </div>
+            </div>
+            <!-- Corp -->
+            <div class="col-md-4 mb-4">
+                <div class="card card-plan h-100 p-4">
+                    <h3 class="card-title">Corporativo</h3>
+                    <div class="price">$300+</div>
+                    <p class="text-secondary">Solución completa</p>
+                    <ul class="list-unstyled feature-list text-start mt-4">
+                        <li><i class="bi bi-check-circle-fill text-info"></i> Identidad Completa</li>
+                        <li><i class="bi bi-check-circle-fill text-info"></i> Redes Sociales</li>
+                    </ul>
+                    <a href="{% url 'contacto' %}" class="btn btn-outline-light mt-auto">Cotizar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelArt Studio | Diseño Profesional</title>
+    <!-- Bootstrap 5 y Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
+
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, .navbar-brand { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558655146-d09347e0c766?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 4px solid #00d2d3;
+        }
+
+        .nav-pills .nav-link { color: #fff; border: 1px solid #333; margin: 0 5px; border-radius: 50px; padding: 8px 20px; transition: all 0.3s; }
+        .nav-pills .nav-link:hover { background-color: #333; }
+        .nav-pills .nav-link.active { background-color: #00d2d3; border-color: #00d2d3; color: #000; font-weight: bold; }
+
+        .card-custom { background-color: #1e1e1e; border: none; border-radius: 15px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%; }
+        .card-custom:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0, 210, 211, 0.2); }
+        .card-img-wrapper { height: 250px; overflow: hidden; position: relative; }
+        .card-img-top { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card-custom:hover .card-img-top { transform: scale(1.1); }
+        .price-tag { position: absolute; top: 15px; right: 15px; background-color: #00d2d3; color: #000; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+        .category-badge { color: #aaa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .navbar-nav .nav-link.active { color: #00d2d3 !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}"><i class="bi bi-palette-fill text-info"></i> PixelArt Studio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Portafolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'servicios' %}">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contacto' %}">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero text-white">
+        <div class="container">
+            <h1 class="display-4 mb-3">Diseño Gráfico de Alto Impacto</h1>
+            <p class="lead mb-4">Creamos la identidad visual que tu marca necesita para destacar.</p>
+            <a href="#galeria" class="btn btn-info btn-lg fw-bold rounded-pill px-5">Ver Trabajos</a>
+        </div>
+    </header>
+
+    <div class="container my-5" id="galeria">
+        <div class="d-flex justify-content-center flex-wrap mb-5">
+            <div class="nav nav-pills">
+                <a href="{% url 'home' %}" class="nav-link {% if not filtro_actual %}active{% endif %}">Todos</a>
+                {% for cat in categorias %}
+                <a href="?categoria={{ cat.id }}" class="nav-link {% if filtro_actual == cat.id %}active{% endif %}">{{ cat.nombre }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for diseno in lista_disenos %}
+            <div class="col-md-4">
+                <div class="card card-custom">
+                    <div class="card-img-wrapper">
+                        {% if diseno.imagen %}
+                            <img src="{{ diseno.imagen.url }}" class="card-img-top" alt="{{ diseno.titulo }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" class="card-img-top">
+                        {% endif %}
+                        <span class="price-tag">${{ diseno.precio_base }}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="category-badge mb-2">{{ diseno.categoria.nombre }}</div>
+                        <h5 class="card-title text-white">{{ diseno.titulo }}</h5>
+                        <p class="card-text text-secondary small">{{ diseno.descripcion|truncatechars:80 }}</p>
+                        <div class="d-grid mt-3">
+                            <a href="{% url 'contacto' %}" class="btn btn-outline-info btn-sm rounded-pill">Solicitar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">No hay diseños disponibles.</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
